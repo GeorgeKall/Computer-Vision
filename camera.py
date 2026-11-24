@@ -33,6 +33,7 @@ while True:
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     result = hands.process(rgb)
 
+    #Draw the landmarks
     if result.multi_hand_landmarks:
         for hand_landmarks in result.multi_hand_landmarks:
             mp_drawing.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
@@ -41,9 +42,9 @@ while True:
     key = cv2.waitKey(1) & 0xFF
 
     # If a digit key is pressed, record the landmarks
-    if key in [ord(str(i)) for i in range(1, 6)] and result.multi_hand_landmarks:
+    if key in [ord(str(i)) for i in range(1, 6)] and result.multi_hand_world_landmarks: # Use the 3d coordinates with the palm center as origin
         label = int(chr(key))
-        hand_landmarks = result.multi_hand_landmarks[0]
+        hand_landmarks = result.multi_hand_world_landmarks[0]
         row = [label]
         for lm in hand_landmarks.landmark:
             row += [lm.x, lm.y, lm.z]

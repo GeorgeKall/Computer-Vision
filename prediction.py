@@ -6,10 +6,6 @@ import torch
 from model_class import MyModel 
 
 import warnings
-warnings.filterwarnings(
-    "ignore",
-    message="X does not have valid feature names, but KNeighborsClassifier was fitted with feature names"
-)
 warnings.filterwarnings("ignore", category=UserWarning, module="google.protobuf")
 
 # Load trained model
@@ -40,12 +36,14 @@ with mp_hands.Hands(
 
         prediction = None
 
+        # Draw landmarks on the frame
         if result.multi_hand_landmarks:
             for hand_landmarks in result.multi_hand_landmarks:
-                # Draw landmarks on the frame
+                
                 mp_drawing.draw_landmarks(
                     frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
-
+        if result.multi_hand_world_landmarks:
+            for hand_landmarks in result.multi_hand_world_landmarks:
                 # Extract landmark positions into a flat list
                 data_row = []
                 for lm in hand_landmarks.landmark:
@@ -56,7 +54,7 @@ with mp_hands.Hands(
                 # Make input into a tensor
                 data_tensor = torch.from_numpy(data_row).to(torch.float32)
                 prediction = int(torch.argmax(torch.softmax(model(data_tensor), dim=1)))
-                prediction = prediction + 1 # add 1 to the prediction cause we want to predict labels 1-5 
+                prediction = prediction + 1 # add 1 to the prediction cause we want to predict labels 1-5
 
 
         # Show prediction on screen
