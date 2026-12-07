@@ -10,3 +10,4 @@ ipykernel
 matplotlib
 torch
 torchvision
+pillow
