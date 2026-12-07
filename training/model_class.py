@@ -14,8 +14,6 @@ class MyModel (nn.Module):
         self.linear3 = nn.Linear(10, 5)
         
        
-
-
     def forward (self, x):
         x = self.linear1(x)
         x = self.relu1(x)
